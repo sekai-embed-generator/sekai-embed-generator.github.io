@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sekai Embed Player</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #09090d;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    .watermark {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(12, 12, 18, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e5e7eb;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 9999;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      max-width: calc(100vw - 20px);
+    }
+    .watermark a { color: #c084fc; text-decoration: none; font-weight: 700; white-space: nowrap; }
+    .watermark a:hover { text-decoration: underline; }
+    .watermark .sekai-btn { color: #22d3ee; }
+    .sep { opacity: 0.35; }
+  </style>
+</head>
+<body>
+
+  <iframe id="player-frame" allow="autoplay; fullscreen; gamepad; microphone; clipboard-write" allowfullscreen></iframe>
+
+  <div class="watermark">
+    <span>Powered by <a id="generator-link" href="https://sekai-embed-generator.github.io" target="_blank" rel="noopener noreferrer">sekai-embed-generator.github.io</a></span>
+    <span class="sep">|</span>
+    <a id="sekai-original-link" class="sekai-btn" href="https://sekai.ai" target="_blank" rel="noopener noreferrer">Abrir en Sekai ↗</a>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sekai_embed_temp_session';
+    const POLL_MS = 45000;
+
+    const params = new URLSearchParams(window.location.search);
+    const hasExplicitParam = params.has('id') || params.has('creator');
+
+    let savedSession = {};
+    try {
+      savedSession = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (_) {}
+
+    const gameId = params.get('id') || (!hasExplicitParam ? (savedSession.gameId || '') : '');
+    const creatorId = params.get('creator') || (!hasExplicitParam && !gameId ? (savedSession.creatorId || '') : '');
+    const mpShare = params.has('multiplayerShare')
+      ? (params.get('multiplayerShare') || '')
+      : (savedSession.mpShare || '');
+
+    const frame = document.getElementById('player-frame');
+    const originalLink = document.getElementById('sekai-original-link');
+    const generatorLink = document.getElementById('generator-link');
+
+    const rootDir = window.location.pathname.endsWith('/')
+      ? window.location.pathname
+      : window.location.pathname.replace(/[^/]*$/, '');
+    generatorLink.href = `${window.location.origin}${rootDir}`;
+
+    function buildTargetUrl() {
+      if (gameId) {
+        const gameUrl = new URL(`https://sekai.ai/play/${encodeURIComponent(gameId)}`);
+        if (mpShare) {
+          gameUrl.searchParams.set('multiplayerShare', mpShare);
+        }
+        originalLink.textContent = 'sekai.ai/play/' + gameId + ' ↗';
+        return gameUrl.toString();
+      }
+      if (creatorId) {
+        const creatorUrl = new URL('https://sekai.ai/');
+        creatorUrl.searchParams.set('creator', creatorId);
+        originalLink.textContent = 'https://sekai.ai/?creator=' + creatorId + ' ↗';
+        return creatorUrl.toString();
+      }
+      originalLink.textContent = 'Abrir en Sekai ↗';
+      return 'https://sekai.ai';
+    }
+
+    function saveTempState(extra = {}) {
+      try {
+        const state = {
+          gameId,
+          creatorId,
+          mpShare,
+          updatedAt: Date.now(),
+          ...extra
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    const targetUrl = buildTargetUrl();
+    saveTempState();
+    originalLink.href = targetUrl;
+    frame.src = targetUrl;
+
+    let lastSignature = null;
+
+    async function checkSekaiUpdate() {
+      try {
+        const res = await fetch(targetUrl, {
+          method: 'HEAD',
+          cache: 'no-store',
+          mode: 'cors'
+        });
+        const signature = res.headers.get('etag') || res.headers.get('last-modified') || '';
+        if (signature) {
+          if (lastSignature && signature !== lastSignature) {
+            saveTempState({ autoReloadedAt: Date.now(), previousSignature: lastSignature, newSignature: signature });
+            frame.src = targetUrl;
+          }
+          lastSignature = signature;
+        }
+      } catch (_) {
+        // Si CORS bloquea leer cabeceras desde el navegador, conserva la sesión activa
+      }
+    }
+
+    setInterval(checkSekaiUpdate, POLL_MS);
+  </script>
+</body>
+</html>
