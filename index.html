@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sekai Embed Generator</title>
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --card: #14141f;
+      --border: #26263a;
+      --accent: #a855f7;
+      --accent-2: #06b6d4;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 0.9rem; }
+    nav a:hover { color: var(--text); }
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      flex: 1;
+    }
+    @media (max-width: 850px) { main { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    h2 { font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    label { font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      background: #0d0d14;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.92; }
+    button.secondary { background: #1f1f2e; border: 1px solid var(--border); color: var(--text); }
+    button.active { border-color: var(--accent-2); box-shadow: 0 0 10px rgba(6, 182, 212, 0.3); }
+    .preview-wrapper {
+      background: #07070b;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .frame-box {
+      width: 100%;
+      height: 460px;
+      transition: all 0.3s ease;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .frame-box.mobile {
+      width: 270px;
+      height: 480px;
+      border-radius: 24px;
+      border: 3px solid #33334d;
+    }
+    iframe { width: 100%; height: 100%; border: none; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(168, 85, 247, 0.2);
+      color: #d8b4fe;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #0d0d14;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .status-msg { font-size: 0.82rem; color: var(--accent-2); min-height: 18px; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent-2); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">&lt;▷&gt; Sekai Embed Generator</div>
+  <nav>
+    <a href="test.html">Sandbox Test</a>
+    <a href="Privacy.html">Privacidad</a>
+    <a href="Conditions.html">Condiciones</a>
+    <a href="https://github.com/sekai-embed-generator/sekai-embed-generator.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="panel">
+    <h2>1. Configurar Embed <span class="badge" id="engine-status">Motor Local Activo</span></h2>
+
+    <div>
+      <label for="sekai-input">Pega URL de Sekai, ID de Juego o ID de Perfil</label>
+      <input type="text" id="sekai-input" placeholder="Ej: https://sekai.ai/play/juegito-id-XD o ?creator=id-de-profile">
+    </div>
+
+    <div class="row">
+      <div style="flex: 1;">
+        <label for="embed-type">Tipo de Carga</label>
+        <select id="embed-type">
+          <option value="auto">Detectar Automáticamente</option>
+          <option value="game">Juego (?id=)</option>
+          <option value="creator">Perfil de Creador (?creator=)</option>
+        </select>
+      </div>
+      <div style="flex: 1;">
+        <label for="mp-share">Multiplayer Share (Opcional)</label>
+        <input type="text" id="mp-share" placeholder="Código &amp;multiplayerShare=">
+      </div>
+    </div>
+
+    <div class="row">
+      <button type="button" onclick="generateEmbed()">Generar &amp; Cargar</button>
+      <button type="button" class="secondary" onclick="toggleMcpBox()">Modo MCP (Avanzado)</button>
+    </div>
+
+    <div id="status-msg" class="status-msg"></div>
+
+    <div id="mcp-box" style="display:none; background:#0d0d14; padding:12px; border-radius:8px; border:1px solid var(--border);">
+      <label for="mcp-token">Endpoint Oficial MCP: <strong>https://mcp.sekai.ai/mcp</strong></label>
+      <input type="password" id="mcp-token" placeholder="Token OAuth opcional (solo se guarda en tu navegador)" style="margin-bottom:8px;">
+      <button type="button" class="secondary" onclick="queryMcpMetadata()">Consultar vía MCP</button>
+      <p id="mcp-log" style="font-size:0.8rem; color:var(--muted); margin-top:6px;">Listo para consultas opcionales.</p>
+    </div>
+
+    <h2>2. Código Listo para Incrustar</h2>
+    <div>
+      <label for="direct-url">Enlace Directo del Embed</label>
+      <div class="row">
+        <input type="text" id="direct-url" readonly>
+        <button type="button" class="secondary" onclick="copyText('direct-url')">Copiar Link</button>
+      </div>
+    </div>
+
+    <div>
+      <label for="iframe-code">Código HTML &lt;iframe&gt;</label>
+      <textarea id="iframe-code" rows="3" readonly></textarea>
+      <button type="button" style="margin-top:8px; width:100%;" onclick="copyText('iframe-code')">Copiar Código &lt;iframe&gt;</button>
+    </div>
+
+    <h2>Historial Reciente (Local)</h2>
+    <div id="history-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2>Vista Previa en Tiempo Real</h2>
+      <div class="row">
+        <button type="button" id="btn-pc" class="secondary active" onclick="setDevice('pc')">💻 PC</button>
+        <button type="button" id="btn-mobile" class="secondary" onclick="setDevice('mobile')">📱 Móvil</button>
+      </div>
+    </div>
+
+    <div class="preview-wrapper">
+      <div id="frame-container" class="frame-box">
+        <iframe id="preview-frame" src="embed.html" allow="autoplay; fullscreen; gamepad; microphone; clipboard-write" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Sekai Embed Generator (MIT License) &bull;
+  <a href="Privacy.html">Política de Privacidad</a> &bull;
+  <a href="Conditions.html">Condiciones de Uso</a>
+</footer>
+
+<script>
+  const MCP_ENDPOINT = 'https://mcp.sekai.ai/mcp';
+  const HISTORY_KEY = 'sekai_gen_history';
+  const MCP_TOKEN_KEY = 'sekai_mcp_temp_token';
+
+  function getEmbedBaseUrl() {
+    const dir = window.location.pathname.endsWith('/')
+      ? window.location.pathname
+      : window.location.pathname.replace(/[^/]*$/, '');
+    return `${window.location.origin}${dir}embed.html`;
+  }
+
+  function setStatus(text) {
+    document.getElementById('status-msg').textContent = text || '';
+  }
+
+  function parseInput(raw, forcedType) {
+    const clean = raw.trim();
+    let id = '';
+    let type = forcedType;
+    let mp = document.getElementById('mp-share').value.trim();
+
+    const mpMatch = clean.match(/[?&]multiplayerShare=([^&]+)/i);
+    if (mpMatch && !mp) {
+      mp = decodeURIComponent(mpMatch[1]);
+      document.getElementById('mp-share').value = mp;
+    }
+
+    const creatorMatch = clean.match(/[?&]creator=([^&]+)/i);
+    if (creatorMatch) {
+      id = decodeURIComponent(creatorMatch[1]);
+      if (type === 'auto') type = 'creator';
+    } else {
+      const playMatch = clean.match(/\/play\/([a-zA-Z0-9._-]+)/i);
+      if (playMatch) {
+        id = decodeURIComponent(playMatch[1]);
+        if (type === 'auto') type = 'game';
+      } else {
+        id = clean.split('?')[0].replace(/\/$/, '');
+        if (type === 'auto') type = 'game';
+      }
+    }
+
+    return { id, type, mp };
+  }
+
+  function buildIframeSnippet(embedUrl) {
+    return `<iframe src="${embedUrl}" width="100%" height="600" frameborder="0" allow="autoplay; fullscreen; gamepad; microphone; clipboard-write" allowfullscreen></iframe>`;
+  }
+
+  function applyEmbedUrl(finalUrl) {
+    document.getElementById('direct-url').value = finalUrl;
+    document.getElementById('iframe-code').value = buildIframeSnippet(finalUrl);
+    document.getElementById('preview-frame').src = finalUrl;
+  }
+
+  function generateEmbed() {
+    const raw = document.getElementById('sekai-input').value;
+    const forcedType = document.getElementById('embed-type').value;
+    if (!raw.trim()) {
+      setStatus('Pega una URL, ID de juego o ID de creador de Sekai.');
+      return;
+    }
+
+    const { id, type, mp } = parseInput(raw, forcedType);
+    if (!id) {
+      setStatus('No se pudo extraer un ID válido.');
+      return;
+    }
+
+    const url = new URL(getEmbedBaseUrl());
+    if (type === 'creator') {
+      url.searchParams.set('creator', id);
+    } else {
+      url.searchParams.set('id', id);
+    }
+    if (mp) {
+      url.searchParams.set('multiplayerShare', mp);
+    }
+
+    const finalUrl = url.toString();
+    applyEmbedUrl(finalUrl);
+    setStatus('Embed generado con el Motor Local.');
+    saveHistory({ id, type, mp, url: finalUrl });
+  }
+
+  function setDevice(mode) {
+    const box = document.getElementById('frame-container');
+    document.getElementById('btn-pc').classList.toggle('active', mode === 'pc');
+    document.getElementById('btn-mobile').classList.toggle('active', mode === 'mobile');
+    box.classList.toggle('mobile', mode === 'mobile');
+  }
+
+  async function copyText(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el.value) {
+      setStatus('Primero genera un enlace o código.');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(el.value);
+      setStatus('Copiado al portapapeles.');
+    } catch (_) {
+      el.select();
+      document.execCommand('copy');
+      setStatus('Copiado al portapapeles.');
+    }
+  }
+
+  function saveHistory(item) {
+    try {
+      let hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      hist = [item, ...hist.filter((h) => h.url !== item.url)].slice(0, 5);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(hist));
+    } catch (_) {}
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const container = document.getElementById('history-list');
+    container.innerHTML = '';
+
+    let hist = [];
+    try {
+      hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    } catch (_) {}
+
+    if (!hist.length) {
+      const empty = document.createElement('span');
+      empty.style.color = 'var(--muted)';
+      empty.style.fontSize = '0.85rem';
+      empty.textContent = 'Sin historial aún.';
+      container.appendChild(empty);
+      return;
+    }
+
+    hist.forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'history-item';
+
+      const label = document.createElement('span');
+      label.textContent = `[${String(item.type || 'game').toUpperCase()}] ${String(item.id || '').slice(0, 24)}`;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'secondary';
+      btn.style.padding = '4px 8px';
+      btn.style.fontSize = '0.75rem';
+      btn.textContent = 'Cargar';
+      btn.addEventListener('click', () => loadFromHistory(item.url));
+
+      div.appendChild(label);
+      div.appendChild(btn);
+      container.appendChild(div);
+    });
+  }
+
+  function loadFromHistory(url) {
+    applyEmbedUrl(url);
+    setStatus('Cargado desde historial local.');
+  }
+
+  function toggleMcpBox() {
+    const box = document.getElementById('mcp-box');
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  }
+
+  async function queryMcpMetadata() {
+    const log = document.getElementById('mcp-log');
+    const badge = document.getElementById('engine-status');
+    const tokenInput = document.getElementById('mcp-token');
+    const token = tokenInput.value.trim();
+
+    if (token) {
+      try {
+        localStorage.setItem(MCP_TOKEN_KEY, token);
+      } catch (_) {}
+    }
+
+    log.textContent = `Consultando ${MCP_ENDPOINT}...`;
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+      const res = await fetch(MCP_ENDPOINT, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' })
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      badge.textContent = 'MCP Conectado';
+      log.textContent = 'Endpoint MCP respondió correctamente.';
+    } catch (_) {
+      badge.textContent = 'Motor Local Activo';
+      log.textContent = 'Sin acceso directo MCP (CORS, auth o red). Usando Motor Local.';
+    }
+  }
+
+  (function init() {
+    try {
+      const savedToken = localStorage.getItem(MCP_TOKEN_KEY);
+      if (savedToken) {
+        document.getElementById('mcp-token').value = savedToken;
+      }
+    } catch (_) {}
+    renderHistory();
+  })();
+</script>
+</body>
+</html>
