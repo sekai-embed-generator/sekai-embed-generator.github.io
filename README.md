@@ -81,7 +81,7 @@ sekai-embed-generator.github.io/
 
 ## Documentación Adicional
 
-* [Parámetros de URL (`API-PARAMS.md`)](https://www.google.com/search?q=API-PARAMS.md)
+* [Parámetros de URL (`API-PARAMS.md`)](API-PARAMS.md)
 * [Integración MCP (`MCP-INTEGRATION.md`)](MCP-INTEGRATION.md)
 * [Guía de Contribución (`CONTRIBUTING.md`)](CONTRIBUTING.md)
 * [Historial de Cambios (`CHANGELOG.md`)](CHANGELOG.md)
@@ -90,4 +90,4 @@ sekai-embed-generator.github.io/
 
 ## Licencia
 
-Distribuido bajo la **Licencia MIT**. Consulta el archivo [LICENSE](https://www.google.com/search?q=LICENSE) para más detalles.
+Distribuido bajo la **Licencia MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
