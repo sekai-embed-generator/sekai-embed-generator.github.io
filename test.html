@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandbox Test — Sekai Embed Generator</title>
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --card: #14141f;
+      --border: #26263a;
+      --accent: #a855f7;
+      --accent-2: #06b6d4;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 0.9rem; }
+    nav a:hover { color: var(--text); }
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      flex: 1;
+    }
+    @media (max-width: 850px) { main { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h2 { font-size: 1.08rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    label { font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 6px; }
+    input, select, pre {
+      width: 100%;
+      background: #0d0d14;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { background: #1f1f2e; border: 1px solid var(--border); color: var(--text); }
+    .frame-box {
+      width: 100%;
+      height: 450px;
+      background: #07070b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    iframe { width: 100%; height: 100%; border: none; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent-2); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">&lt;▷&gt; Sekai Sandbox Test</div>
+  <nav>
+    <a href="index.html">Generador</a>
+    <a href="Privacy.html">Privacidad</a>
+    <a href="Conditions.html">Condiciones</a>
+    <a href="https://github.com/sekai-embed-generator/sekai-embed-generator.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="panel">
+    <h2>Pruebas de Embed &amp; Diagnóstico</h2>
+
+    <div>
+      <label for="test-mode">Modo de Prueba</label>
+      <select id="test-mode">
+        <option value="embed-game">embed.html con Juego (?id=)</option>
+        <option value="embed-creator">embed.html con Perfil (?creator=)</option>
+        <option value="direct-sekai">Directo a sekai.ai/play/[id] (probar X-Frame/CSP)</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="test-id">ID de Juego o ID de Creador</label>
+      <input type="text" id="test-id" placeholder="Ej: juegito-id-XD o id-de-profile">
+    </div>
+
+    <div>
+      <label for="test-mp">Multiplayer Share (Opcional)</label>
+      <input type="text" id="test-mp" placeholder="Ej: sala-abc123">
+    </div>
+
+    <div class="row">
+      <button type="button" onclick="runSandboxTest()">Ejecutar Prueba</button>
+      <button type="button" class="secondary" onclick="inspectLocalStorage()">Ver localStorage</button>
+      <button type="button" class="secondary" onclick="clearTempData()">Limpiar Temp</button>
+    </div>
+
+    <div>
+      <label>Consola de Diagnóstico</label>
+      <pre id="debug-log">Listo para ejecutar pruebas en el navegador.</pre>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Salida del Frame</h2>
+    <div class="frame-box">
+      <iframe id="sandbox-frame" src="embed.html" allow="autoplay; fullscreen; gamepad; microphone; clipboard-write" allowfullscreen></iframe>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Sekai Embed Generator (MIT License) &bull;
+  <a href="index.html">Inicio</a> &bull;
+  <a href="Privacy.html">Política de Privacidad</a> &bull;
+  <a href="Conditions.html">Condiciones de Uso</a>
+</footer>
+
+<script>
+  function getEmbedUrl() {
+    const dir = window.location.pathname.endsWith('/')
+      ? window.location.pathname
+      : window.location.pathname.replace(/[^/]*$/, '');
+    return `${window.location.origin}${dir}embed.html`;
+  }
+
+  function logMsg(msg) {
+    const pre = document.getElementById('debug-log');
+    const time = new Date().toLocaleTimeString();
+    pre.textContent = `[${time}] ${msg}\n` + pre.textContent;
+  }
+
+  function runSandboxTest() {
+    const mode = document.getElementById('test-mode').value;
+    const rawId = document.getElementById('test-id').value.trim();
+    const mp = document.getElementById('test-mp').value.trim();
+    const frame = document.getElementById('sandbox-frame');
+
+    if (!rawId) {
+      logMsg('Ingresa un ID antes de ejecutar la prueba.');
+      return;
+    }
+
+    let urlObj;
+    if (mode === 'embed-game') {
+      urlObj = new URL(getEmbedUrl());
+      urlObj.searchParams.set('id', rawId);
+      if (mp) urlObj.searchParams.set('multiplayerShare', mp);
+    } else if (mode === 'embed-creator') {
+      urlObj = new URL(getEmbedUrl());
+      urlObj.searchParams.set('creator', rawId);
+      if (mp) urlObj.searchParams.set('multiplayerShare', mp);
+    } else {
+      urlObj = new URL(`https://sekai.ai/play/${encodeURIComponent(rawId)}`);
+      if (mp) urlObj.searchParams.set('multiplayerShare', mp);
+    }
+
+    const finalUrl = urlObj.toString();
+    frame.src = finalUrl;
+    logMsg(`Cargando en iframe: ${finalUrl}\nNota: Si el frame queda en blanco o rechazado, revisa si el servidor bloquea iframe por CSP/X-Frame-Options.`);
+  }
+
+  function inspectLocalStorage() {
+    try {
+      const keys = ['sekai_gen_history', 'sekai_embed_temp_session', 'sekai_mcp_temp_token'];
+      const dump = {};
+      keys.forEach((k) => {
+        dump[k] = localStorage.getItem(k);
+      });
+      logMsg('Estado en localStorage:\n' + JSON.stringify(dump, null, 2));
+    } catch (e) {
+      logMsg('No se pudo leer localStorage: ' + e.message);
+    }
+  }
+
+  function clearTempData() {
+    try {
+      localStorage.removeItem('sekai_embed_temp_session');
+      localStorage.removeItem('sekai_gen_history');
+      logMsg('Datos temporales de localStorage eliminados.');
+    } catch (e) {
+      logMsg('Error al limpiar localStorage: ' + e.message);
+    }
+  }
+</script>
+</body>
+</html>
