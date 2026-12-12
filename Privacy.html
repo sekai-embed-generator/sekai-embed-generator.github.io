@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidad — Sekai Embed Generator</title>
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --card: #14141f;
+      --border: #26263a;
+      --accent: #a855f7;
+      --accent-2: #06b6d4;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 0.9rem; }
+    nav a:hover { color: var(--text); }
+    main { max-width: 860px; width: 100%; margin: 28px auto; padding: 0 20px; flex: 1; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      line-height: 1.65;
+    }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; color: var(--accent-2); margin-top: 6px; }
+    p, li { color: var(--text); font-size: 0.95rem; }
+    ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent-2); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">&lt;▷&gt; Sekai Embed Generator</div>
+  <nav>
+    <a href="index.html">Generador</a>
+    <a href="test.html">Sandbox Test</a>
+    <a href="Conditions.html">Condiciones</a>
+    <a href="https://github.com/sekai-embed-generator/sekai-embed-generator.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <article class="card">
+    <h1>Política de Privacidad</h1>
+    <p style="color: var(--muted);">Última actualización: diciembre de 2026</p>
+
+    <p>
+      <strong>Sekai Embed Generator</strong> es una herramienta web estática alojada en GitHub Pages bajo licencia MIT.
+      Respetamos tu privacidad y no operamos bases de datos propias para recolectar información personal.
+    </p>
+
+    <h2>1. Almacenamiento local (localStorage)</h2>
+    <ul>
+      <li>El historial reciente de enlaces generados, el estado temporal de sesión en <code>embed.html</code> y cualquier token MCP opcional que ingreses se guardan únicamente en el <code>localStorage</code> de tu propio navegador.</li>
+      <li>Estos datos permanecen en tu dispositivo y puedes borrarlos en cualquier momento desde la configuración de tu navegador o desde <code>test.html</code>[cite: 1].</li>
+    </ul>
+
+    <h2>2. Servicios y enlaces externos</h2>
+    <ul>
+      <li>Al cargar un juego (<code>sekai.ai/play/[id]</code>), un perfil (<code>https://sekai.ai/?creator=[id]</code>) o consultar el endpoint opcional <code>https://mcp.sekai.ai/mcp</code>, tu navegador se comunica directamente con esos servicios externos y queda sujeto a sus propias políticas de privacidad[cite: 1].</li>
+      <li>El sitio está alojado en GitHub Pages, que puede registrar datos técnicos estándar de conexión (como dirección IP o encabezados HTTP) conforme a la política de privacidad de GitHub.</li>
+    </ul>
+
+    <h2>3. Cookies y rastreo</h2>
+    <p>
+      Este proyecto no instala cookies publicitarias ni rastreadores de terceros propios.
+    </p>
+  </article>
+</main>
+
+<footer>
+  Sekai Embed Generator (MIT License) &bull;
+  <a href="index.html">Inicio</a> &bull;
+  <a href="Conditions.html">Condiciones de Uso</a>
+</footer>
+
+</body>
+</html>
