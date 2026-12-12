@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Condiciones de Uso — Sekai Embed Generator</title>
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --card: #14141f;
+      --border: #26263a;
+      --accent: #a855f7;
+      --accent-2: #06b6d4;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 0.9rem; }
+    nav a:hover { color: var(--text); }
+    main { max-width: 860px; width: 100%; margin: 28px auto; padding: 0 20px; flex: 1; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      line-height: 1.65;
+    }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; color: var(--accent-2); margin-top: 6px; }
+    p, li { color: var(--text); font-size: 0.95rem; }
+    ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent-2); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">&lt;▷&gt; Sekai Embed Generator</div>
+  <nav>
+    <a href="index.html">Generador</a>
+    <a href="test.html">Sandbox Test</a>
+    <a href="Privacy.html">Privacidad</a>
+    <a href="https://github.com/sekai-embed-generator/sekai-embed-generator.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <article class="card">
+    <h1>Condiciones de Uso</h1>
+    <p style="color: var(--muted);">Última actualización: diciembre de 2026</p>
+
+    <h2>1. Naturaleza del proyecto</h2>
+    <p>
+      <strong>Sekai Embed Generator</strong> es una utilidad de código abierto bajo <strong>Licencia MIT</strong> diseñada para facilitar la construcción de enlaces y códigos <code>&lt;iframe&gt;</code> a partir de identificadores o URLs públicas de Sekai[cite: 1]. Este proyecto no está afiliado oficialmente a Sekai.
+    </p>
+
+    <h2>2. Propiedad del contenido</h2>
+    <ul>
+      <li>Los juegos, mini-aplicaciones, perfiles y recursos cargados mediante <code>embed.html</code> pertenecen a sus respectivos creadores y a Sekai[cite: 1].</li>
+      <li>El reproductor incluye una marca de agua con atribución al generador y enlaces directos al contenido original en Sekai[cite: 1].</li>
+    </ul>
+
+    <h2>3. Disponibilidad y sin garantía</h2>
+    <p>
+      El software se entrega «tal cual» («AS IS»), sin garantías de disponibilidad continua. Cambios externos en rutas, parámetros (como <code>&amp;multiplayerShare=</code>), políticas de incrustación de iframes o endpoints como <code>https://mcp.sekai.ai/mcp</code> pueden afectar el funcionamiento en cualquier momento[cite: 1].
+    </p>
+
+    <h2>4. Uso responsable</h2>
+    <p>
+      Cada usuario es responsable de cómo incrusta o comparte los enlaces generados y de respetar los términos de servicio de las plataformas enlazadas.
+    </p>
+  </article>
+</main>
+
+<footer>
+  Sekai Embed Generator (MIT License) &bull;
+  <a href="index.html">Inicio</a> &bull;
+  <a href="Privacy.html">Política de Privacidad</a>
+</footer>
+
+</body>
+</html>
